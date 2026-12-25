@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>InjectionMode</key>
+    <string>Rootless</string>
+    <key>TweaksDirectory</key>
+    <string>/var/jb/Library/MobileSubstrate/DynamicLibraries</string>
+    <key>SafeModeEnabled</key>
+    <true/>
+    <key>ExcludedProcesses</key>
+    <array>
+        <string>com.apple.WebKit.WebContent</string>
+        <string>com.apple.securityd</string>
+    </array>
+</dict>
+</plist>
