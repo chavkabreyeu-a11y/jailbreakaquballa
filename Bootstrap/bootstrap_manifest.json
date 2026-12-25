@@ -1,0 +1,22 @@
+{
+  "architecture": "iphoneos-arm64",
+  "prefix": "/var/jb",
+  "distribution": "Procursus-Rootless-Example",
+  "packages": [
+    {
+      "name": "ellekit",
+      "version": "1.0",
+      "description": "Injetor de codigo aberto para tweaks rootless"
+    },
+    {
+      "name": "org.coolstar.sileo",
+      "version": "2.5",
+      "description": "Gerenciador de pacotes moderno"
+    },
+    {
+      "name": "bash",
+      "version": "5.2",
+      "description": "Shell Unix padrao"
+    }
+  ]
+}
