@@ -1,0 +1,18 @@
+name: MeuJailbreak
+options:
+  bundleIdPrefix: com.exemplo
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  MeuJailbreak:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Exploit
+    settings:
+      base:
+        SWIFT_OBJC_BRIDGING_HEADER: App/MeuJailbreak-Bridging-Header.h
+        HEADER_SEARCH_PATHS: $(SRCROOT)/Exploit
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGNING_ALLOWED: "NO"
