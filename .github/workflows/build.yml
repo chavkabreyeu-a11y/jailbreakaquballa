@@ -1,0 +1,48 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+
+      - name: Gerar arquivo bootstrap.tar de exemplo
+        run: |
+          mkdir -p temp_jb/bin temp_jb/usr/bin temp_jb/Library/MobileSubstrate/DynamicLibraries
+          echo "# Placeholder binario" > temp_jb/bin/sh
+          tar -cf Bootstrap/bootstrap.tar -C temp_jb .
+          rm -rf temp_jb
+
+      - name: Gerar projeto Xcode
+        run: xcodegen generate
+
+      - name: Compilar aplicativo (sem assinatura)
+        run: |
+          xcodebuild -project jailbreakaquballa.xcodeproj \
+            -scheme jailbreakaquballa \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Empacotar em .ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/jailbreakaquballa.app Payload/
+          zip -r jailbreakaquballa.ipa Payload
+
+      - name: Upload do IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeuJailbreak-IPA
+          path: jailbreakaquballa.ipa
